@@ -1,0 +1,73 @@
+# GUI
+
+Telachat hat zwei native Python-GUIs:
+
+- `telachat-tk` fuer Tk/ttk
+- `telachat-gtk` fuer GTK4/Adwaita
+
+Die Tk-Version ist der pragmatische Default fuer Paketierung, weil sie ohne
+Webserver auskommt und einfacher als lokales Bundle gebaut werden kann.
+
+## Bedienung
+
+- Links: Provider, Modell, Chats, Ordner, Suche und Sortierung.
+- Mitte: Chatverlauf und Eingabe.
+- Rechts: Systemprompt.
+- Linke Seite und Systemprompt sind einklappbar.
+- Die Seitenbreiten sind per Splitter anpassbar.
+- `Check` fragt `/models` live fuer den gewaehlten Provider ab und ergaenzt die
+  Modellauswahl mit den gemeldeten IDs.
+- `Shift+Enter` sendet eine Nachricht.
+- `Enter` fuegt einen Zeilenumbruch ein.
+- Slash-Befehle zeigen beim Tippen Vorschlaege.
+- `Tab` vervollstaendigt den aktuellen Slash-Befehl.
+- `/edit-last TEXT` ersetzt die letzte Nutzernachricht und entfernt die danach
+  liegende Antwort; `/regen` generiert danach neu.
+- `/fork [TITLE]` kopiert den aktuellen Chat und laedt den neuen Fork.
+- `/archive`, `/unarchive` und `/archives` verwalten erledigte Chats.
+- `/tag`, `/untag` und `/tags` verwalten flexible Chat-Markierungen.
+- `/theme [NAME]` wechselt das GUI-Theme direkt aus dem Prompt.
+- `/find TEXT` zeigt Treffer in der aktuell geladenen Unterhaltung.
+
+## Chatverwaltung
+
+- Chats koennen in Ordner verschoben werden.
+- Chats koennen Tags tragen; die Tags erscheinen in der Chatliste.
+- Chats koennen archiviert werden; normale Listen zeigen aktive Chats.
+- Ordner koennen umbenannt und geloescht werden.
+- Ordner koennen einen Default-Systemprompt speichern.
+- Chats koennen gepinnt werden.
+- Suche und Sortierung sind in der Seitenleiste verfuegbar.
+
+## Themes
+
+- Beide GUIs nutzen denselben Theme-Katalog.
+- `system` folgt soweit moeglich Desktop-/Terminal-Hinweisen.
+- `TELACHAT_THEME` uebersteuert das gespeicherte Theme fuer einen Prozess.
+- `TELACHAT_SYSTEM_THEME` fixiert nur die System-Erkennung fuer einen Prozess.
+- Verfuegbare Paletten: `light`, `dark`, `high-contrast`, `solarized-light`,
+  `solarized-dark`, `nord`, `dracula`, `gruvbox`, `ocean`, `forest`, `rose`.
+- Der Prompt-Befehl `/theme dracula` nutzt denselben gespeicherten Wert wie der
+  Theme-Waehler im Systembereich.
+
+## Prompt-Templates
+
+Ab Version `0.3.0` enthalten beide GUIs einen Template-Waehler. Ein Template
+wird in den Composer eingefuegt und kann vor dem Senden angepasst werden.
+
+Slash-Commands funktionieren ebenfalls:
+
+```text
+/templates
+/template summarize Mein Text
+/edit-last Besser formulierter Prompt
+/fork Variante A
+/archive
+/archives
+/tag projekt review
+/folder-system Projektkontext
+/permissions
+```
+
+Der Button `Ordner-Prompt` speichert den aktuell sichtbaren Systemprompt fuer
+den gewaehlten Ordner.
