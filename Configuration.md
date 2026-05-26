@@ -53,8 +53,8 @@ telachat skill-watchdog --json
 
 Tk und GTK starten denselben Lauf beim App-Start und danach stuendlich im
 Hintergrund. `skill_watchdog_enabled = false` in `config.toml` oder
-`TELACHAT_DISABLE_SKILL_WATCHDOG=1` deaktiviert ihn. `TELACHAT_SKILL_WATCHDOG_ROOTS`
-kann eine mit `:` getrennte Root-Liste setzen.
+`TELACHAT_DISABLE_SKILL_WATCHDOG=1` deaktiviert ihn.
+`TELACHAT_SKILL_WATCHDOG_ROOTS` kann eine mit `:` getrennte Root-Liste setzen.
 
 Beispiele fuer Provider:
 
