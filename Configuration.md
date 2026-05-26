@@ -29,17 +29,22 @@ max_history_messages = 24
 Setze den Wert auf `false`, wenn ein absichtlich ungewoehnlicher Provider
 Headernamen erwartet, die nicht durch die strikte Standard-HTTP-Pruefung
 passen. Steuerzeichen in Headerwerten und parser-gefaehrliche Headernamen
-werden weiter abgelehnt. In Tk und GTK ist dieselbe Option im rechten
-Einstellungsbereich verfuegbar.
+werden ebenso wie nicht-portable Headernamen weiter abgelehnt. In Tk und GTK
+ist dieselbe Option im rechten Einstellungsbereich verfuegbar.
 
 Beispiele fuer Provider:
 
-- `huggingface` / `tki`
+- `huggingface`
 - `openai`
 - `lmstudio`
 - `ollama`
 - `jan`
 - `codex`
+
+`huggingface` ist das Default-Profil. Das Modell `TKI` ist ein sichtbarer Alias
+und wird intern auf `Qwen/Qwen2.5-1.5B-Instruct` gemappt. Alte gespeicherte
+`tki`-Profilreferenzen werden beim Laden weiter auf `huggingface` aufgeloest,
+aber neue Standardconfigs enthalten kein separates `tki`-Profil mehr.
 
 ## Secrets
 
