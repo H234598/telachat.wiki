@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+## 0.70.2 - 2026-05-26
+
+- Normalisiert alte Ordnerprompts, die den exakten Ordner-Kontext bereits als
+  Suffix enthalten.
+- Haelt GUI-Editfelder beim Basis-Prompt und verhindert doppelten Kontext in
+  neuen Chats.
+
+## 0.70.1 - 2026-05-26
+
+- Haelt Ordner-Kontextnotizen aus den editierbaren Tk/GTK-Ordnerpromptfeldern
+  heraus.
+- Wendet den Kontext weiter an, wenn ein neuer Chat den Basis-Systemprompt des
+  gewaehlten Ordners nutzt.
+- Entfernt beim Speichern eines GUI-Ordnerprompts einen exakt angehaengten
+  Kontext-Suffix.
+
 ## 0.70.0 - 2026-05-26
 
 - Ergaenzt Ordner-Kontextnotizen, die beim Start neuer Chats in diesem Ordner
